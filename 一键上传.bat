@@ -74,7 +74,10 @@ if errorlevel 1 goto :fail
 
 echo.
 echo [3/6] Enabling GitHub Pages (main branch, root folder)...
-"%GH%" api -X PUT "repos/%OWNER%/%REPO%/pages" -f "build_type=legacy" -f "source[branch]=main" -f "source[path]=/" >nul 2>&1
+"%GH%" api -X POST "repos/%OWNER%/%REPO%/pages" -f "build_type=legacy" -f "source[branch]=main" -f "source[path]=/" >nul 2>&1
+if errorlevel 1 (
+  "%GH%" api -X PUT "repos/%OWNER%/%REPO%/pages" -f "build_type=legacy" -f "source[branch]=main" -f "source[path]=/" >nul 2>&1
+)
 if errorlevel 1 echo       Pages setup returned a warning - set it manually in Settings ^> Pages if needed.
 
 echo.
