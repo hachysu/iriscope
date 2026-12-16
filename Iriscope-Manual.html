@@ -106,6 +106,7 @@
   @page{size:A4;margin:0}
   @media print{
     *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    body::before{display:none!important}
     .toc{break-inside:avoid}
     h2{break-after:avoid}
   }
