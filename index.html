@@ -393,7 +393,15 @@ function setLang(lang){
 }
 
 document.querySelectorAll('.lang button').forEach(function(b){
-  b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  b.addEventListener('click', function(){
+    var lang = b.getAttribute('data-lang');
+    setLang(lang);
+    try{
+      var u = new URL(window.location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.toString());
+    }catch(e){}
+  });
 });
 
 function fadeIn(el){
@@ -415,6 +423,14 @@ tabs.forEach(function(tab){
     renderMode();
   });
 });
+
+/* Deep link: ?lang=en / ?lang=zh forces the initial language (useful for KVR and other listings) */
+(function(){
+  try{
+    var q = new URLSearchParams(window.location.search).get('lang');
+    if(q === 'en' || q === 'zh') setLang(q);
+  }catch(e){}
+})();
 
 /* scroll-in reveal — elements stay visible by default, animate once on entry */
 var reveals = document.querySelectorAll('.reveal');
