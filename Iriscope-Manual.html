@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Iriscope 用户手册 · 1.0</title>
+<style>
+  :root{
+    --bg:#150f1b; --bg2:#1d1526; --panel:#241a30; --panel2:#2c2038;
+    --pink:#ff649c; --pink-l:#ffb9cd; --pink-d:#c23970;
+    --txt:#f4eff8; --mut:#aa9db6; --line:rgba(255,180,210,.14);
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.68; font-size:13px; -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  /* 极淡的声场网格纹理，呼应插件雷达视觉 */
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,180,210,.022) 39px 40px),
+      repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,180,210,.022) 39px 40px),
+      radial-gradient(circle at 82% 8%,rgba(255,100,156,.10),transparent 42%);
+  }
+  .sheet{position:relative;z-index:1;padding:13mm 15mm 11mm}
+  .eyebrow{color:var(--pink);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:700}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:6mm 0 8mm;border-bottom:1px solid var(--line);margin-bottom:8mm}
+  .hero .logo{height:52px;margin:0 0 16px;display:block}
+  .hero h1{font-size:50px;line-height:1;margin:8px 0 6px;font-weight:400;letter-spacing:-.01em;
+    color:var(--pink);text-shadow:0 0 24px rgba(255,100,156,.28)}
+  .hero .tag{font-size:15px;color:var(--txt);font-weight:300;letter-spacing:.04em;margin:2px 0 10px}
+  .hero .lede{color:var(--mut);font-size:12.5px;max-width:640px;margin:0}
+  .chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .chips span{border:1px solid var(--line);background:var(--panel);color:var(--mut);
+    font-size:11px;padding:5px 12px;border-radius:999px;font-family:var(--mono)}
+  .chips span b{color:var(--pink-l);font-weight:600}
+
+  /* ---------- 目录 ---------- */
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+  .toc h4{margin:0 0 8px;font-size:10px;letter-spacing:.24em;color:var(--mut);text-transform:uppercase}
+  .toc .cols{column-count:2;column-gap:28px}
+  .toc a{display:block;color:var(--mut);font-size:11.5px;padding:2.5px 0;text-decoration:none}
+  .toc a i{color:var(--pink);font-style:normal;font-family:var(--mono);margin-right:8px}
+
+  /* ---------- 章节 ---------- */
+  section{background:linear-gradient(180deg,var(--panel),rgba(36,26,48,.55));
+    border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;
+    break-inside:avoid-page;page-break-inside:avoid}
+  h2{font-size:18px;font-weight:400;letter-spacing:.01em;margin:0 0 14px;padding-bottom:11px;
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;break-after:avoid}
+  h2 .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--pink-d),var(--pink))}
+  h3{font-size:13px;color:var(--pink-l);font-weight:600;margin:16px 0 8px;letter-spacing:.02em;break-after:avoid}
+  p{margin:8px 0}
+  code,.k{font-family:var(--mono);font-size:11.5px;color:var(--pink-l);
+    background:rgba(255,100,156,.10);border:1px solid rgba(255,100,156,.16);
+    padding:1px 5px;border-radius:4px;white-space:nowrap}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:11.8px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--pink-l);font-weight:600;background:rgba(255,100,156,.07);letter-spacing:.03em}
+  tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+  td b{color:var(--txt);font-weight:600}
+  thead{display:table-header-group}
+
+  /* 步骤 */
+  .steps{counter-reset:s;display:grid;gap:8px;margin:10px 0}
+  .step{position:relative;padding:10px 14px 10px 44px;background:rgba(255,255,255,.022);
+    border:1px solid var(--line);border-radius:10px;break-inside:avoid}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:11px;top:10px;
+    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--pink-d),var(--pink))}
+  .step b{color:var(--pink-l)}
+
+  /* 提示块 */
+  .note{background:rgba(255,100,156,.06);border-left:3px solid var(--pink);
+    padding:10px 14px;border-radius:8px;margin:12px 0;font-size:11.8px;color:var(--txt)}
+  .note strong{color:var(--pink-l)}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:4px 0}
+
+  /* 截图 */
+  figure{margin:12px 0;break-inside:avoid}
+  figure img{display:block;width:100%;max-height:78mm;object-fit:contain;object-position:top;
+    border:1px solid var(--line);border-radius:10px;background:#0e0a14}
+  figcaption{color:var(--mut);font-size:10.5px;margin-top:6px;text-align:center}
+
+  /* 用例卡 */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .case{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02);break-inside:avoid}
+  .case h3{margin:0 0 6px;color:var(--pink);font-size:12.5px}
+  .case .mode{font-family:var(--mono);font-size:10.5px;color:var(--pink-l);margin-bottom:4px}
+  .case p{margin:4px 0;font-size:11.5px;color:var(--mut)}
+
+  footer{text-align:center;color:var(--mut);font-size:10.5px;padding:12px 0 4px;border-top:1px solid var(--line);margin-top:10px}
+  footer .sig{color:var(--pink-l);letter-spacing:.16em;font-size:11px;margin-bottom:6px}
+
+  @page{size:A4;margin:0}
+  @media print{
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    .toc{break-inside:avoid}
+    h2{break-after:avoid}
+  }
+  @media screen{
+    .sheet{max-width:920px;margin:0 auto}
+    body{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="hero">
+    <img class="logo" src="assets/Brand/Iriscope-Logo-Title.png" alt="Iriscope">
+    <div class="eyebrow">User Manual · 用户手册</div>
+    <h1>立体声声场隔离探针</h1>
+    <p class="lede">锁定位置，收窄范围。看得见，并且能隔离出混音中的任意成分、频率或距离。</p>
+    <div class="chips">
+      <span>版本 <b>1.0</b></span><span><b>Windows x64</b></span><span><b>VST3 / CLAP</b></span><span>by <b>Hachysu</b></span>
+    </div>
+  </header>
+
+  <div class="toc">
+    <h4>目录</h4>
+    <div class="cols">
+      <a href="#s1"><i>01</i>快速开始</a>
+      <a href="#s2"><i>02</i>隔离模式</a>
+      <a href="#s3"><i>03</i>声场之眼</a>
+      <a href="#s4"><i>04</i>反相与进阶</a>
+      <a href="#s5"><i>05</i>安装与兼容</a>
+      <a href="#s6"><i>06</i>四个用法</a>
+      <a href="#s7"><i>07</i>找不到声音时</a>
+      <a href="#s8"><i>08</i>授权与帮助</a>
+    </div>
+  </div>
+
+  <section id="s1">
+    <h2><span class="n">01</span>快速开始</h2>
+    <div class="steps">
+      <div class="step"><b>载入</b> — 把 VST3 或 CLAP 放入宿主扫描目录，重新扫描后插入<b>立体声轨道</b>。</div>
+      <div class="step"><b>播放</b> — 默认 <code>FREQ</code> · <code>PAN C</code> · <code>WIDTH 25%</code>，双弧全开，先听中间。</div>
+      <div class="step"><b>隔离</b> — <code>PAN</code> 对准目标，<code>WIDTH</code> 收窄；点 <code>INVERT</code> 反相试听选区以外。</div>
+    </div>
+    <div class="note">先水平拖动定位方向，再收窄边界。<strong>单击不改值</strong>，按住 <code>Shift</code> 拖动可微调。</div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">02</span>隔离模式</h2>
+    <p>选一个维度，拖动弧线，然后聆听。Iriscope 把立体声混音变成一张地图，指哪打哪。</p>
+    <figure>
+      <img src="assets/Screenshots/Iriscope-FREQ.png" alt="FREQ 模式">
+      <figcaption>FREQ 模式 · 用 LOW / HIGH 收窄频率范围</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>模式</th><th>范围</th><th>典型用法</th></tr></thead>
+      <tbody>
+        <tr><td><code>FREQ</code></td><td>0 – 24 kHz</td><td>按频率隔离：<code>LOW</code> 去掉多余低频，<code>HIGH</code> 收掉高频</td></tr>
+        <tr><td><code>SPEC</code></td><td>−78 – 0 dB</td><td>按电平隔离：抬高 <code>LOW</code> 突出强成分，压低 <code>HIGH</code> 挖出弱细节</td></tr>
+        <tr><td><code>SPACE</code></td><td>0% 近 – 100% 远</td><td>按距离隔离：靠 NEAR 找干声，靠 FAR 找房间声与混响尾声</td></tr>
+      </tbody>
+    </table>
+    <div class="note">切换模式时声场图上的双弧位置不变，长滑条改用新刻度显示范围。</div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="n">03</span>声场之眼</h2>
+    <p>用「声场之眼」对准，拖动即可定位与收窄。</p>
+    <table>
+      <thead><tr><th>操作</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>眼睛上<strong>左右拖</strong></td><td>调节 <code>PAN</code>（声像方向）</td></tr>
+        <tr><td>眼睛上<strong>上下拖</strong></td><td>上拖加宽 <code>WIDTH</code>，下拖收窄</td></tr>
+        <tr><td>从菱形<strong>内部</strong>起拖</td><td>移动整个选区</td></tr>
+        <tr><td>拖菱形<strong>两侧的柄</strong></td><td>改选区宽度（<code>WIDTH</code>）</td></tr>
+        <tr><td>拖<strong>弧线上的点</strong></td><td>调 <code>LOW / HIGH</code> 边界</td></tr>
+      </tbody>
+    </table>
+    <div class="note">也可用界面下方的滑条分别调整数值。</div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="n">04</span>反相与进阶</h2>
+    <h3>INVERT · 听见你拿走的声音</h3>
+    <p>切到 <code>INVERT</code>，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 <code>WIDTH</code> 收窄。</p>
+    <figure>
+      <img src="assets/Screenshots/Iriscope-Invert.png" alt="INVERT 反相">
+      <figcaption>INVERT · 反相试听选区以外的部分</figcaption>
+    </figure>
+    <h3>Exp. · 进阶参数</h3>
+    <p>需要时可进入 <code>Exp.</code> 面板塑造声音边缘。点左上角展开，收起后设置继续生效；双击滑条可单独恢复该项默认值。</p>
+    <table>
+      <thead><tr><th>参数</th><th>默认</th><th>怎么调</th></tr></thead>
+      <tbody>
+        <tr><td><code>Attack</code></td><td>0 ms</td><td>调高让声音更慢浮现；保留鼓点或字头时从 0 开始</td></tr>
+        <tr><td><code>Release</code></td><td>0 ms</td><td>调高让尾声更连贯；下一句干声也进来就往回调</td></tr>
+        <tr><td><code>Sharpness</code></td><td>50%</td><td>往 Soft 过渡更柔，往 Hard 边缘更利落</td></tr>
+        <tr><td><code>Blur</code></td><td>0%</td><td>细碎颗粒时逐渐调高让声音更连贯；细节变糊就回调</td></tr>
+      </tbody>
+    </table>
+    <div class="note">顶栏三个图标：<code>闪电</code> 开启 Zero Latency（录音/实时演奏用，零延迟）；<code>叶子</code> 开启 ECO（界面更省资源，声音不变）；<code>四角</code> 切换 100% / 150% / 200% 缩放。</div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="n">05</span>安装与兼容</h2>
+    <table>
+      <thead><tr><th>项目</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>系统</td><td>Windows x64（64 位二进制 AMD64）</td></tr>
+        <tr><td>宿主</td><td>支持 VST3 或 CLAP 的 64 位 DAW，需插入立体声轨道</td></tr>
+        <tr><td>格式</td><td>VST3 与 CLAP 两个独立文件，功能一致，可同时安装</td></tr>
+      </tbody>
+    </table>
+    <h3>VST3</h3>
+    <p>关闭 DAW → 把 <code>Iriscope.vst3</code> 复制到系统级 <code>C:\Program Files\Common Files\VST3\</code> 或用户级 <code>C:\Users\&lt;用户名&gt;\AppData\Local\Programs\Common\VST3\</code> → 重启并重新扫描。</p>
+    <h3>CLAP</h3>
+    <p>关闭 DAW → 把 <code>Iriscope.clap</code> 放入宿主指定的 CLAP 目录（或 <code>%COMMONPROGRAMFILES%\CLAP\</code> 并在宿主插件路径中添加）→ 重启并重新扫描。具体路径以宿主官方文档为准。</p>
+    <div class="note">macOS / Linux 版本及 AU / AAX 格式<strong>目前处于开发阶段，尚未实现，待后续移植或对应实现后另行发布</strong>。部分宿主对 CLAP 支持较新，若不稳定可改用 VST3。卸载只需删除对应文件并重新扫描，插件不写注册表、不联网。</div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="n">06</span>四个用法</h2>
+    <p>把下列数值当作试听起点。先循环一小段，每次只动一个控件。</p>
+    <div class="cases">
+      <div class="case">
+        <h3>听清右侧吉他 / 打击乐</h3>
+        <div class="mode">mode FREQ · PAN R40 · WIDTH 15%</div>
+        <p>先听 R25 到 R55。目标在边上就移 PAN，别的声音太多就收 WIDTH；再用 FREQ 去掉多余低频或刺耳高频。</p>
+      </div>
+      <div class="case">
+        <h3>找远场乐器与混响尾声</h3>
+        <div class="mode">mode SPACE · PAN C · WIDTH 100%</div>
+        <p>先听 50% 到 100%，在 Exp. 里把 Release 慢慢提到 350–500 ms。带进近处人声就抬高 LOW 或降低 Release。</p>
+      </div>
+      <div class="case">
+        <h3>用水滴 / 飞溅做水声纹理</h3>
+        <div class="mode">mode SPEC · PAN C · WIDTH 100%</div>
+        <p>先提高 LOW 让水滴突出，Attack 保持 0 ms，Blur 从 0% 慢慢加。颗粒开始连起但仍保留弹性时停在那里。</p>
+      </div>
+      <div class="case">
+        <h3>用 INVERT 检查拿走了什么</h3>
+        <div class="mode">框选目标 · INVERT ON</div>
+        <p>先确认选区里主要是它，再开 INVERT 听剩下的混音。想保留的东西也变薄了，就收窄 WIDTH 或用 FREQ。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2><span class="n">07</span>找不到声音时</h2>
+    <div class="steps">
+      <div class="step">关掉 <code>INVERT</code>。</div>
+      <div class="step">把 <code>PAN</code> 设为 <code>C</code>，<code>WIDTH</code> 设为 <code>100%</code>。</div>
+      <div class="step">把 <code>LOW</code> 与 <code>HIGH</code> 拖到两端（全范围），听回整路信号。</div>
+    </div>
+    <p>随后先找声像，再收双弧。</p>
+    <div class="note">不同声源叠在同一位置时，可能会一起被选中。</div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="n">08</span>授权与帮助</h2>
+    <p>Iriscope 为<strong>免费软件</strong>，提供可直接安装的二进制，无需账号或激活。允许免费用于个人与商业项目；<strong>禁止出售、再分发、二次打包或逆向工程</strong>。</p>
+    <table>
+      <thead><tr><th>项目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>下载 / 仓库</td><td><code>github.com/Hachysu/iriscope</code></td></tr>
+        <tr><td>反馈 / 错误</td><td><code>github.com/Hachysu/iriscope/issues</code></td></tr>
+        <tr><td>发布页</td><td><code>hachysu.github.io/iriscope/</code></td></tr>
+        <tr><td>版本历史</td><td><code>v1.0</code> — 首个公开版本</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="sig">青き清浄なる音のために</div>
+    <div>Iriscope 用户手册 · 版本 1.0 · by Hachysu</div>
+  </footer>
+
+</div>
+</body>
+</html>
