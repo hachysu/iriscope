@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="36" viewBox="-5 0 313 36" role="img" aria-labelledby="asset-title" stroke-linecap="round" stroke-linejoin="round">
+  <title id="asset-title">Iriscope logo and wordmark, by Hachysu</title>
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" id="lid" x1="0" y1="-8" x2="0" y2="9">
+      <stop offset="0" stop-color="#ffb9cd" stop-opacity="1" />
+      <stop offset="0.333" stop-color="#ff649c" stop-opacity="1" />
+      <stop offset="0.667" stop-color="#ff649c" stop-opacity="1" />
+      <stop offset="1" stop-color="#c23970" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="quill" x1="9" y1="-3" x2="17" y2="-12">
+      <stop offset="0" stop-color="#c23970" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#ff649c" stop-opacity="1" />
+      <stop offset="1" stop-color="#ffb9cd" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="tail" x1="9" y1="-3" x2="18" y2="-13">
+      <stop offset="0" stop-color="#c23970" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#ff649c" stop-opacity="1" />
+      <stop offset="1" stop-color="#ffb9cd" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c23970" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#ff649c" stop-opacity="1" />
+      <stop offset="1" stop-color="#ffb9cd" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="harmonic" gradientUnits="userSpaceOnUse" x1="3.58" x2="13.64" y1="0" y2="0">
+      <stop offset="0" stop-color="#ff649c" stop-opacity="0.31" />
+      <stop offset="0.19" stop-color="#ff649c" stop-opacity="0.52" />
+      <stop offset="0.44" stop-color="#ff649c" stop-opacity="0.45" />
+      <stop offset="0.73" stop-color="#ff649c" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#ff649c" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(18 18)">
+    <g transform="translate(2.975 -0.962) scale(0.8)">
+      <path d="M6.25 -5.15C10.2 -9.6 13.5 -8.35 17.7 -12.1C17.05 -9.1 15.45 -7.47 13.04 -6.2L16.16 -7.08C15.12 -4.93 12.15 -2.92 9.35 -2.08Z" fill="url(#quill)" opacity="1" />
+    </g>
+    <g transform="scale(1 -1)">
+      <g transform="translate(2.975 -0.962) scale(0.8)">
+        <path d="M6.25 -5.15C11.4 -9.95 12.56 -7.1 16.85 -11.32Q14.7 -4.57 9.35 -2.08Z" fill="url(#tail)" opacity="1" />
+      </g>
+    </g>
+    <g transform="scale(-1 1)">
+      <g transform="translate(2.975 -0.962) scale(0.8)">
+        <path d="M6.25 -5.15C10.2 -9.6 13.5 -8.35 17.7 -12.1C17.05 -9.1 15.45 -7.47 13.04 -6.2L16.16 -7.08C15.12 -4.93 12.15 -2.92 9.35 -2.08Z" fill="url(#quill)" opacity="1" />
+      </g>
+      <g transform="scale(1 -1)">
+        <g transform="translate(2.975 -0.962) scale(0.8)">
+          <path d="M6.25 -5.15C11.4 -9.95 12.56 -7.1 16.85 -11.32Q14.7 -4.57 9.35 -2.08Z" fill="url(#tail)" opacity="1" />
+        </g>
+      </g>
+    </g>
+    <g transform="scale(1.15)">
+      <g id="filaments">
+        <path d="M-14.3 -.72C-8.42 -1 -5.34 -5.34 0 -5.34S8.42 -1 14.3 -.72C8.53 -.32 4.96 -4.31 0 -4.31S-8.53 -.32 -14.3 -.72Z" fill="url(#lid)" opacity=".91" />
+        <path d="M-10.1 -1.76C-6.95 -4.51 -4.55 -7.06 0 -7.06S6.95 -4.51 10.1 -1.76C6.79 -3.64 4.36 -6.33 0 -6.33S-6.79 -3.64 -10.1 -1.76Z" fill="url(#lid)" opacity=".72" />
+        <g transform="scale(1 -1)">
+          <path d="M-14.3 -.72C-8.42 -1 -5.34 -5.34 0 -5.34S8.42 -1 14.3 -.72C8.53 -.32 4.96 -4.31 0 -4.31S-8.53 -.32 -14.3 -.72Z" fill="url(#lid)" opacity=".91" />
+          <path d="M-10.1 -1.76C-6.95 -4.51 -4.55 -7.06 0 -7.06S6.95 -4.51 10.1 -1.76C6.79 -3.64 4.36 -6.33 0 -6.33S-6.79 -3.64 -10.1 -1.76Z" fill="url(#lid)" opacity=".72" />
+        </g>
+      </g>
+      <g id="wave" fill="none" stroke="url(#harmonic)" stroke-width=".61">
+        <path d="M4.05 -0.67V0.67" />
+        <path d="M5.33 -1.68V1.68" />
+        <path d="M6.61 -0.83V0.83" />
+        <path d="M7.89 -1.07V1.07" />
+        <path d="M9.17 -0.49V0.49" />
+        <path d="M10.45 -0.24V0.24" />
+        <path d="M11.73 -0.06V0.06" />
+        <g transform="scale(-1 1)">
+          <path d="M4.05 -0.67V0.67" />
+          <path d="M5.33 -1.68V1.68" />
+          <path d="M6.61 -0.83V0.83" />
+          <path d="M7.89 -1.07V1.07" />
+          <path d="M9.17 -0.49V0.49" />
+          <path d="M10.45 -0.24V0.24" />
+          <path d="M11.73 -0.06V0.06" />
+        </g>
+      </g>
+      <circle cx="0" cy="0" r="2.96" fill="#fff3f7" opacity="1" />
+    </g>
+  </g>
+  <g transform="translate(43 3)">
+    <g transform="translate(5 7) scale(1.12 1)">
+      <g transform="translate(0 0)">
+        <path d="M0 0V16" fill="none" stroke="#DEE1EA" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(9 0)">
+        <path d="M0 16V0H10C16.8 0 16.8 9.2 10 9.2H4.5M9.4 9.2L15 16" fill="none" stroke="#DEE1EA" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(33 0)">
+        <path d="M0 0V16" fill="none" stroke="#DEE1EA" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(42 0)">
+        <path d="M14.5 0H4.3C-1.4 0 -1.4 8 4.3 8H10.7C16.4 8 16.4 16 10.7 16H0" fill="none" stroke="#DEE1EA" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(66 0)">
+        <path d="M15 0H6.6C1.8 0 0 3.1 0 8S1.8 16 6.6 16H15" fill="none" stroke="#b9c8e4" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(90 0)">
+        <path d="M8.5 0C3 0 0 2.7 0 8S3 16 8.5 16S17 13.3 17 8S14 0 8.5 0Z" fill="none" stroke="#b9c8e4" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-1.2 11.6L18.2 4.4" fill="none" stroke="url(#brand)" stroke-width="1.55" opacity="1" />
+      </g>
+      <g transform="translate(116 0)">
+        <path d="M0 16V0H10.3C16.7 0 16.7 10 10.3 10H4.6" fill="none" stroke="#b9c8e4" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(140 0)">
+        <path d="M0 0H15M0 8H12.5M0 16H15" fill="none" stroke="#b9c8e4" stroke-width="1.75" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+  <g id="credit" aria-label="by Hachysu" transform="translate(233 20.3) scale(.92)" fill="none" stroke-width="1.12" stroke-linejoin="round" stroke-linecap="round">
+    <title>by Hachysu</title>
+    <g stroke="#9099b0">
+      <path d="M0 0V6.1a2.85 2.85 0 1 0 0-.1" />
+      <path d="M7.8 3.2V6.4a2.55 2.55 0 0 0 5.1 0M12.9 3.2V9.2Q12.9 12.7 8.5 11.7" />
+    </g>
+    <g stroke="#b2bdd5" transform="translate(19.5 0)">
+      <path d="M0 .4V9M6.35 .4V9M0 4.6H6.35" />
+      <path d="M14.6 3.2V9M14.6 6.1a2.88 2.88 0 1 0 0 .01" />
+      <path d="M22.1 4A2.88 2.88 0 1 0 22.1 8.2" />
+      <path d="M24.55 0V9M24.55 5.85a2.65 2.65 0 0 1 5.3 0V9" />
+      <path d="M32.4 3.2V6.4a2.55 2.55 0 0 0 5.1 0M37.5 3.2V9.2Q37.5 12.7 33.1 11.7" />
+      <path d="M44.55 3.65Q43.85 3.2 42.15 3.2C39.2 3.2 39.18 5.75 41.55 5.97L43.08 6.12C45.68 6.38 45.13 9 42.33 9Q40.7 9 39.85 8.38" />
+      <path d="M47.1 3.2V6.35a2.65 2.65 0 0 0 5.3 0M52.4 3.2V9" />
+    </g>
+  </g>
+</svg>

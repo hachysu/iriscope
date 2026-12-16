@@ -1,0 +1,5 @@
+# Release binaries — uploaded as release assets, not tracked in git
+*.vst3
+*.clap
+*.pdf
+*.zip

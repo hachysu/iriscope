@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="doc-title">Iriscope — 畅游立体声场 · 免费 VST3 / CLAP 插件</title>
+<meta name="description" id="meta-desc" content="Iriscope 是一款免费的立体声声场隔离探针。可视化隔离混音中任意成分、频率或距离的声音——再反相听到除此以外的一切。Windows x64 的 VST3 与 CLAP。">
+<meta name="theme-color" content="#150f1b">
+<meta property="og:type" content="website">
+<meta property="og:title" id="og-title" content="Iriscope — 畅游立体声场">
+<meta property="og:description" id="og-desc" content="免费的立体声声场隔离探针。按成分、频率或距离隔离声音。Windows x64 的 VST3 与 CLAP。">
+<meta property="og:image" content="https://raw.githubusercontent.com/Hachysu/iriscope/main/assets/Iriscope-Cover-1920x1080.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/Brand/Iriscope-Logo.svg">
+<style>
+:root{
+  --bg:#150f1b; --bg2:#1d1526; --panel:#241a30; --panel2:#2c2038;
+  --pink:#ff649c; --pink-l:#ffb9cd; --pink-d:#c23970;
+  --txt:#f4eff8; --mut:#aa9db6; --line:rgba(255,180,210,.14);
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+
+/* --- motion primitives --- */
+@keyframes shine{to{background-position:200% center}}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal.run{animation:rise .68s cubic-bezier(.2,.8,.2,1) both}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(21,15,27,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 0;gap:20px}
+.nav .brand img{height:28px;width:auto;transition:filter .3s,transform .3s}
+.nav .brand:hover img{filter:drop-shadow(0 0 10px rgba(255,100,156,.55));transform:translateY(-1px)}
+.nav-links{display:flex;gap:30px;font-size:13px;color:var(--mut)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--pink);transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.nav-links a:hover{color:var(--pink-l)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:14px;justify-self:end}
+.lang{display:flex;gap:4px;align-items:center}
+.lang button{border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-size:11px;padding:5px 11px;min-width:34px;border-radius:999px;cursor:pointer;font-family:var(--mono);transition:color .25s,border-color .25s,background .25s,box-shadow .25s}
+.lang button:hover{color:var(--txt);border-color:var(--pink)}
+.lang button.active{background:var(--panel2);color:var(--pink-l);border-color:var(--pink);box-shadow:0 0 16px rgba(255,100,156,.18)}
+
+/* buttons — fuller, with a light sweep on hover */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(120deg,var(--pink-d),var(--pink) 55%,var(--pink-l));background-size:180% auto;
+  color:#fff;border:1px solid transparent;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:600;
+  cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px rgba(194,57,112,.24);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s,background-position .6s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:42%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .65s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 15px 38px rgba(255,100,156,.42);background-position:55% center}
+.btn:hover::after{left:135%}
+.btn:active{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt);box-shadow:none}
+.btn.ghost::after{display:none}
+.btn.ghost:hover{border-color:var(--pink);color:var(--pink-l);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.btn.sm{padding:10px 18px;font-size:13px}
+.hero-cta .btn{padding:17px 38px;font-size:15px;box-shadow:0 12px 34px rgba(194,57,112,.36)}
+.hero-cta .btn:hover{box-shadow:0 18px 50px rgba(255,100,156,.52)}
+
+/* radar backdrop */
+.radar{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.5}
+.radar::before{content:"";position:absolute;left:-10%;top:-30%;width:900px;height:900px;background:repeating-radial-gradient(circle at 50% 50%,transparent 0,transparent 78px,var(--line) 79px,transparent 80px);mask-image:radial-gradient(circle at 50% 50%,#000 0,transparent 62%);animation:breathe 12s ease-in-out infinite}
+.radar::after{content:"";position:absolute;right:-8%;bottom:-40%;width:760px;height:760px;background:repeating-radial-gradient(circle at 50% 50%,transparent 0,transparent 64px,var(--line) 65px,transparent 66px);mask-image:radial-gradient(circle at 50% 50%,#000 0,transparent 60%);animation:breathe 15s ease-in-out infinite reverse}
+
+/* hero */
+.hero{position:relative;padding:76px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 18% 28%,rgba(194,57,112,.2),transparent 46%),radial-gradient(circle at 82% 72%,rgba(255,100,156,.12),transparent 52%);
+  background-size:160% 160%;animation:drift 16s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,68px);font-weight:300;line-height:1.06;letter-spacing:-.025em;margin:18px 0 20px}
+.hero h1 b,.download-box h2 b{background:linear-gradient(100deg,var(--pink-l),var(--pink) 45%,var(--pink-l));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;font-weight:600}
+.hero .lede{color:var(--mut);font-size:17px;max-width:460px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.04em;transition:border-color .3s,color .3s,background .3s}
+.chip:hover{border-color:var(--pink);color:var(--pink-l);background:rgba(255,100,156,.06)}
+.chip b{color:var(--txt);font-weight:500}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.shot{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:9px;box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,100,156,.05);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.shot:hover{transform:translateY(-6px);box-shadow:0 44px 110px rgba(0,0,0,.65),0 0 0 1px rgba(255,100,156,.22),0 0 60px rgba(255,100,156,.1)}
+.shot img{border-radius:10px;width:100%}
+
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:32px;text-align:center}
+.stat{padding:8px 0;transition:transform .3s}
+.stat:hover{transform:translateY(-3px)}
+.stat b{display:block;font-size:30px;font-weight:300;color:var(--pink-l);letter-spacing:-.02em;transition:color .3s,transform .3s}
+.stat:hover b{color:var(--pink);transform:scale(1.08)}
+.stat:last-child b{font-size:22px;letter-spacing:.08em;margin-top:6px}
+.stat span{font-size:12px;color:var(--mut)}
+
+/* sections */
+section{padding:80px 0}
+section.tight{padding-top:0}
+#download{padding-bottom:120px}
+.center{text-align:center}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.2}
+h2 b{color:var(--pink-l);font-weight:500}
+.sub{color:var(--mut);margin-top:12px;max-width:640px}
+.center .sub{margin-inline:auto}
+
+/* mode switcher */
+.mode-wrap{margin-top:42px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.4);transition:border-color .4s,box-shadow .4s}
+.mode-wrap:hover{border-color:rgba(255,100,156,.32);box-shadow:0 34px 90px rgba(0,0,0,.48),0 0 50px rgba(255,100,156,.08)}
+.tabs{display:flex;gap:6px;background:var(--bg2);border-radius:999px;padding:5px;width:max-content;margin:0 auto 12px}
+.tab{border:0;background:transparent;color:var(--mut);font:inherit;font-size:13px;padding:8px 22px;border-radius:999px;cursor:pointer;letter-spacing:.08em;font-family:var(--mono);transition:color .25s,background .3s,box-shadow .3s,transform .25s}
+.tab:hover{color:var(--txt);transform:translateY(-1px)}
+.tab.active{background:linear-gradient(120deg,var(--pink-d),var(--pink));color:#fff;font-weight:600;box-shadow:0 6px 20px rgba(194,57,112,.42)}
+.mode-body{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;padding:14px 18px 18px}
+.mode-body img{border-radius:12px;border:1px solid var(--line);width:100%;aspect-ratio:1280/1312;object-fit:contain;background:var(--bg2)}
+.mode-copy h3{font-weight:500;font-size:20px;margin-bottom:10px;color:var(--pink-l)}
+.mode-copy p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.mode-copy .meta{font-family:var(--mono);font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.mode-copy .meta b{color:var(--pink-l);font-weight:500}
+
+/* feature strip */
+.strip{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.strip img{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.strip img:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 34px 76px rgba(0,0,0,.52),0 0 46px rgba(255,100,156,.12)}
+.strip h3{font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.2;margin-bottom:16px}
+.strip h3 b{color:var(--pink-l)}
+.strip p{color:var(--mut);margin-bottom:16px;font-size:15px}
+.strip ul{list-style:none;color:var(--mut);font-size:14px}
+.strip li{padding:9px 0;border-bottom:1px solid var(--line);transition:padding-left .3s,color .3s,border-color .3s}
+.strip li:hover{padding-left:8px;color:var(--pink-l);border-color:var(--pink)}
+.strip li::before{content:"—";color:var(--pink);margin-right:10px}
+
+/* three feature cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:26px;transition:border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{border-color:var(--pink);transform:translateY(-6px);box-shadow:0 22px 54px rgba(0,0,0,.45),0 0 0 1px rgba(255,100,156,.16),0 0 46px rgba(255,100,156,.09)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,100,156,.1);border:1px solid var(--line);display:grid;place-items:center;color:var(--pink);font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:18px;transition:transform .35s,background .35s,color .35s}
+.card:hover .ic{transform:rotate(-8deg) scale(1.08);background:rgba(255,100,156,.2);color:var(--pink-l)}
+.card h4{font-size:17px;font-weight:600;margin-bottom:8px}
+.card p{font-size:14px;color:var(--mut)}
+
+/* use cases */
+.uses{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.use{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.use:hover{border-color:var(--pink);transform:translateY(-4px);box-shadow:0 18px 44px rgba(194,57,112,.16)}
+.use .n{color:var(--pink);font-family:var(--mono);font-size:12px;letter-spacing:.16em;transition:color .3s}
+.use:hover .n{color:var(--pink-l)}
+.use h4{font-size:16px;font-weight:600;margin:8px 0 10px}
+.use p{font-size:14px;color:var(--mut)}
+.use code{font-family:var(--mono);font-size:12px;color:var(--pink-l);background:var(--bg2);padding:2px 6px;border-radius:5px;transition:background .3s}
+.use:hover code{background:rgba(255,100,156,.12)}
+
+/* download */
+.download-box{background:linear-gradient(135deg,#2a1b38,#1d1526);border:1px solid var(--line);border-radius:24px;padding:56px 40px;text-align:center;position:relative;overflow:hidden;transition:border-color .5s,box-shadow .5s}
+.download-box:hover{border-color:rgba(255,100,156,.3);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 70px rgba(255,100,156,.1)}
+.download-box::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,100,156,.12),transparent 60%);pointer-events:none}
+.download-box > *{position:relative;z-index:2}
+.download-box h2{font-size:clamp(30px,4vw,44px);margin-bottom:32px}
+.dl-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.dl-btns .btn{padding:16px 32px;font-size:15px}
+.fineprint{font-size:11px;color:var(--mut);margin-top:26px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:12px}
+footer .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+footer .wrap>span:nth-child(2){text-align:center}
+footer .wrap>a{text-align:right}
+footer a{transition:color .25s}
+footer a:hover{color:var(--pink-l)}
+
+@media(max-width:900px){
+  .hero .wrap,.strip,.mode-body{grid-template-columns:1fr}
+  .hero{padding-top:48px}
+  .nav-links{display:none}
+  footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:24px 0}
+  .cards{grid-template-columns:1fr}
+  .uses{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal.run{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Iriscope home"><img src="assets/Brand/Iriscope-Logo-Title.svg" alt="Iriscope"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#modes" data-zh="模式" data-en="Modes">模式</a>
+      <a href="#why" data-zh="为何选择" data-en="Why Iriscope">为何选择</a>
+      <a href="#uses" data-zh="使用场景" data-en="Use cases">使用场景</a>
+      <a href="#download" data-zh="下载" data-en="Download">下载</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="active" data-lang="zh">中</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn sm" href="#download" data-zh="下载" data-en="Download">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="radar" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-zh="立体声声场隔离探针" data-en="Stereo field isolation probe">立体声声场隔离探针</div>
+        <h1 data-zh="畅游<b>立体声场</b>" data-en="Navigate the <b>stereo field</b>">畅游<b>立体声场</b></h1>
+        <p class="lede" data-zh="锁定位置，收窄范围。一款神圣的探针，让你不仅看得见<br>还能隔离出混音中的任意成分、频率或距离。" data-en="Lock on a position. Refine the range. A divine probe that lets you not only see it, but isolate any element, frequency or depth in your mix.">锁定位置，收窄范围。一款神圣的探针，让你不仅看得见<br>还能隔离出混音中的任意成分、频率或距离。</p>
+        <div class="chips">
+          <span class="chip"><b>CLAP</b></span><span class="chip"><b>VST3</b></span>
+          <span class="chip"><b>Windows x64</b></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#download" data-zh="下载" data-en="Download">下载</a>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/Screenshots/Iriscope-Default.png" id="hero-img" alt="Iriscope 立体声声场界面，显示默认选区"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat reveal"><b>3</b><span data-zh="隔离模式" data-en="isolation modes">隔离模式</span></div>
+      <div class="stat reveal"><b>2</b><span data-zh="插件格式" data-en="plugin formats">插件格式</span></div>
+      <div class="stat reveal"><b>1</b><span data-zh="眼球" data-en="eye">眼球</span></div>
+      <div class="stat reveal"><b>FREE</b><span data-zh="个人与商业" data-en="personal &amp; commercial">个人与商业</span></div>
+    </div>
+  </div>
+
+  <section id="modes">
+    <div class="wrap center">
+      <h2 class="reveal" style="margin-top:14px" data-zh="听见<b>真实存在的声音</b>" data-en="Hear what's <b>really there</b>">听见<b>真实存在的声音</b></h2>
+      <p class="sub reveal" data-zh="选一个维度，拖动弧线，然后聆听。Iriscope 把立体声混音变成一张地图，指哪打哪。" data-en="Pick a domain, drag the arc, and listen. Iriscope turns a stereo mix into a map you can point at and hit.">选一个维度，拖动弧线，然后聆听。Iriscope 把立体声混音变成一张地图，指哪打哪。</p>
+
+      <div class="mode-wrap reveal">
+        <div class="tabs" role="tablist" aria-label="Isolation modes">
+          <button class="tab active" role="tab" aria-selected="true" data-mode="freq">FREQ</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="spec">SPEC</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="space">SPACE</button>
+        </div>
+        <div class="mode-body">
+          <img id="mode-img" src="assets/Screenshots/Iriscope-FREQ.png" alt="FREQ 模式收窄到某个频段">
+          <div class="mode-copy">
+            <h3 id="mode-title">按频率隔离</h3>
+            <p id="mode-desc">用 LOW 切掉多余低频，用 HIGH 收掉刺耳高频。聚焦你关心的频段。</p>
+            <div class="meta"><b id="mode-range">0 – 24 kHz</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="tight">
+    <div class="wrap strip">
+      <div class="reveal">
+        <h3 style="margin-top:14px" data-zh="听见你<b>拿走的声音</b>" data-en="Hear what you <b>take away</b>">听见你<b>拿走的声音</b></h3>
+        <p data-zh="切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。" data-en="FLIP to INVERT and you hear everything except the selection — a subtraction check for your mix. Aim with the field eye, narrow with WIDTH, and shape sound edges in the Exp. panel when needed.">切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。</p>
+        <ul>
+          <li data-zh="可拖动的 PAN 与 WIDTH，可视化定位" data-en="Visual PAN and WIDTH you can drag">可拖动的 PAN 与 WIDTH，可视化定位</li>
+          <li data-zh="INVERT 反相检查拿走的部分" data-en="INVERT to audit what was removed">INVERT 反相检查拿走的部分</li>
+          <li data-zh="Attack / Release / Sharpness / Blur 精细调节" data-en="Attack / Release / Sharpness / Blur">Attack / Release / Sharpness / Blur 精细调节</li>
+          <li data-zh="Zero Latency 模式，实时监听" data-en="Zero Latency mode for live monitoring">Zero Latency 模式，实时监听</li>
+        </ul>
+      </div>
+      <img class="reveal" src="assets/Screenshots/Iriscope-SPACE-Exp.png" alt="SPACE 模式，Exp. 面板展开">
+    </div>
+  </section>
+
+  <section id="features" class="tight">
+    <div class="wrap">
+      <div class="center"><h2 class="reveal" style="margin-top:14px" data-zh="为<b>专注工作</b>而生" data-en="Built for <b>focused work</b>">为<b>专注工作</b>而生</h2></div>
+      <div class="cards">
+        <div class="card reveal"><div class="ic">01</div><h4 data-zh="看见声场" data-en="See the field">看见声场</h4><p data-zh="实时呈现声音所在的位置——左、中、右、近、远。" data-en="A live map of where your sounds sit — left, center, right, near and far.">实时呈现声音所在的位置——左、中、右、近、远。</p></div>
+        <div class="card reveal"><div class="ic">02</div><h4 data-zh="塑造边缘" data-en="Shape the edges">塑造边缘</h4><p data-zh="Exp. 进阶参数让选区边缘更柔或更利，目标声音更可控。" data-en="Exp. advanced parameters soften or sharpen the selection for more control over the target.">Exp. 进阶参数让选区边缘更柔或更利，目标声音更可控。</p></div>
+        <div class="card reveal"><div class="ic">03</div><h4 data-zh="保持当下" data-en="Stay in the moment">保持当下</h4><p data-zh="录音与演奏用 Zero Latency，界面更省资源用 ECO。" data-en="Zero Latency for recording and performance, ECO for a lighter interface.">录音与演奏用 Zero Latency，界面更省资源用 ECO。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="uses">
+    <div class="wrap">
+      <div class="center"><h2 class="reveal" style="margin-top:14px" data-zh="四种<b>用法</b>" data-en="Four ways to <b>use it</b>">四种<b>用法</b></h2><p class="sub reveal" data-zh="婴儿也可以轻松掌握混音" data-en="Even a baby can master a mix with ease">婴儿也可以轻松掌握混音</p></div>
+      <div class="uses">
+        <div class="use reveal"><div class="n">01</div><h4 data-zh="听清右侧吉他" data-en="Hear the right-side guitar">听清右侧吉他</h4><p data-zh="<code>mode FREQ</code> <code>PAN R40</code> <code>WIDTH 15%</code> ——先听 R25 到 R55，再修剪。" data-en="<code>mode FREQ</code> <code>PAN R40</code> <code>WIDTH 15%</code> — listen from R25 to R55, then trim."><code>mode FREQ</code> <code>PAN R40</code> <code>WIDTH 15%</code> ——先听 R25 到 R55，再修剪。</p></div>
+        <div class="use reveal"><div class="n">02</div><h4 data-zh="找出远处乐器与尾音" data-en="Find distant instruments &amp; tails">找出远处乐器与尾音</h4><p data-zh="<code>mode SPACE</code>、<code>PAN C</code>、<code>WIDTH 100%</code>，把 Release 提到 350–500 ms。" data-en="<code>mode SPACE</code>, <code>PAN C</code>, <code>WIDTH 100%</code>, raise Release to 350–500 ms."><code>mode SPACE</code>、<code>PAN C</code>、<code>WIDTH 100%</code>，把 Release 提到 350–500 ms。</p></div>
+        <div class="use reveal"><div class="n">03</div><h4 data-zh="做一层水声纹理" data-en="Build a water texture">做一层水声纹理</h4><p data-zh="<code>mode SPEC</code>，抬高 LOW，Blur 从 0% 慢慢加，直到水滴还保有弹性。" data-en="<code>mode SPEC</code>, raise LOW, ease Blur up from 0% until droplets stay elastic."><code>mode SPEC</code>，抬高 LOW，Blur 从 0% 慢慢加，直到水滴还保有弹性。</p></div>
+        <div class="use reveal"><div class="n">04</div><h4 data-zh="检查你拿走了什么" data-en="Check what you removed">检查你拿走了什么</h4><p data-zh="框住目标，再打开 <code>INVERT</code> 听剩下的混音。" data-en="Frame the target, then open <code>INVERT</code> to hear the rest of the mix.">框住目标，再打开 <code>INVERT</code> 听剩下的混音。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="download-box reveal">
+        <h2 style="margin-top:14px" data-zh="免费，<b>即刻获取</b>" data-en="Free. <b>Right now</b>">免费，<b>即刻获取</b></h2>
+        <div class="dl-btns">
+          <a class="btn" href="#" data-zh="下载 VST3" data-en="Download VST3">下载 VST3</a>
+          <a class="btn" href="#" data-zh="下载 CLAP" data-en="Download CLAP">下载 CLAP</a>
+          <a class="btn ghost" href="#" data-zh="使用手册" data-en="Use the manual">使用手册</a>
+        </div>
+        <p class="fineprint" data-zh="免费软件，禁止再分发。" data-en="Freeware. Redistribution not permitted.">免费软件，禁止再分发。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Hachysu · Iriscope</span>
+    <span data-zh="青き清浄なる音のために" data-en="For the clear and pure sound">青き清浄なる音のために</span>
+    <a href="#top" data-zh="返回顶部 ↑" data-en="Back to top ↑">返回顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+var modeData = {
+  freq:{
+    zh:{title:'按频率隔离',desc:'用 LOW 切掉多余低频，用 HIGH 收掉刺耳高频。聚焦你关心的频段。',range:'0 – 24 kHz',alt:'FREQ 模式收窄到某个频段'},
+    en:{title:'Isolate by frequency',desc:'Cut unwanted lows with LOW, tame harsh highs with HIGH. Zero in on the band you care about.',range:'0 – 24 kHz',alt:'FREQ mode narrowing to a frequency band'}
+  },
+  spec:{
+    zh:{title:'按电平隔离',desc:'抬高 LOW 突出显眼的成分，压低 HIGH 显露被掩埋的细节。',range:'−78 – 0 dB',alt:'SPEC 模式按信号电平选择'},
+    en:{title:'Isolate by level',desc:'Raise LOW to bring out prominent parts, or drop HIGH to reveal the quiet detail underneath.',range:'−78 – 0 dB',alt:'SPEC mode selecting by signal level'}
+  },
+  space:{
+    zh:{title:'按距离隔离',desc:'从 NEAR 到 FAR——拉出干声，或探入房间与混响尾巴。',range:'0% 近 – 100% 远',alt:'SPACE 模式选择远处素材（含 Exp 面板）'},
+    en:{title:'Isolate by depth',desc:'From NEAR to FAR — pull up a dry voice, or reach into the room and the reverb tail.',range:'0% near – 100% far',alt:'SPACE mode selecting distant material with Exp panel'}
+  }
+};
+
+var metaI18n = {
+  zh:{
+    title:'Iriscope — 畅游立体声场 · 免费 VST3 / CLAP 插件',
+    desc:'Iriscope 是一款免费的立体声声场隔离探针。可视化隔离混音中任意成分、频率或距离的声音——再反相听到除此以外的一切。Windows x64 的 VST3 与 CLAP。',
+    ogTitle:'Iriscope — 畅游立体声场',
+    ogDesc:'免费的立体声声场隔离探针。按成分、频率或距离隔离声音。Windows x64 的 VST3 与 CLAP。',
+    heroAlt:'Iriscope 立体声声场界面，显示默认选区'
+  },
+  en:{
+    title:'Iriscope — Navigate the stereo field · Free VST3 / CLAP plugin',
+    desc:'Iriscope is a free stereo-field isolation probe. Visually isolate any element, frequency or depth in your mix — then flip to hear everything except it. VST3 & CLAP for Windows.',
+    ogTitle:'Iriscope — Navigate the stereo field',
+    ogDesc:'A free stereo-field isolation probe. Isolate by element, frequency or depth. VST3 & CLAP for Windows x64.',
+    heroAlt:'Iriscope stereo field interface showing the default selection'
+  }
+};
+
+var LANG = 'zh';
+var currentMode = 'freq';
+
+function renderMode(){
+  var d = modeData[currentMode][LANG];
+  document.getElementById('mode-img').alt = d.alt;
+  document.getElementById('mode-title').textContent = d.title;
+  document.getElementById('mode-desc').textContent = d.desc;
+  document.getElementById('mode-range').textContent = d.range;
+}
+
+function setLang(lang){
+  LANG = lang;
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-zh]').forEach(function(el){
+    el.innerHTML = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en');
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  var m = metaI18n[lang];
+  document.getElementById('doc-title').textContent = m.title;
+  document.getElementById('meta-desc').setAttribute('content', m.desc);
+  document.getElementById('og-title').setAttribute('content', m.ogTitle);
+  document.getElementById('og-desc').setAttribute('content', m.ogDesc);
+  document.getElementById('hero-img').alt = m.heroAlt;
+  renderMode();
+}
+
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+});
+
+function fadeIn(el){
+  if(el && el.animate){ el.animate([{opacity:.25,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'}); }
+}
+
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function(tab){
+  tab.addEventListener('click', function(){
+    tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+    currentMode = tab.dataset.mode;
+    var path = 'assets/Screenshots/';
+    var imgs = {freq:'Iriscope-FREQ.png', spec:'Iriscope-SPEC.png', space:'Iriscope-SPACE-Exp.png'};
+    var img = document.getElementById('mode-img');
+    img.src = path + imgs[currentMode];
+    fadeIn(img);
+    fadeIn(document.querySelector('.mode-copy'));
+    renderMode();
+  });
+});
+
+/* scroll-in reveal — elements stay visible by default, animate once on entry */
+var reveals = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('run'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  reveals.forEach(function(el){ io.observe(el); });
+}
+</script>
+</body>
+</html>

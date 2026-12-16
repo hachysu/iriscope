@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="-4 -4 44 44" role="img" aria-labelledby="asset-title" stroke-linecap="round" stroke-linejoin="round">
+  <title id="asset-title">Iriscope four-wing logo for light backgrounds</title>
+  <defs>
+    <linearGradient gradientUnits="userSpaceOnUse" id="lid" x1="0" y1="-8" x2="0" y2="9">
+      <stop offset="0" stop-color="#C84976" stop-opacity="1" />
+      <stop offset="0.333" stop-color="#AD2D5D" stop-opacity="1" />
+      <stop offset="0.667" stop-color="#AD2D5D" stop-opacity="1" />
+      <stop offset="1" stop-color="#87204A" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="quill" x1="9" y1="-3" x2="17" y2="-12">
+      <stop offset="0" stop-color="#87204A" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#AD2D5D" stop-opacity="1" />
+      <stop offset="1" stop-color="#C84976" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient gradientUnits="userSpaceOnUse" id="tail" x1="9" y1="-3" x2="18" y2="-13">
+      <stop offset="0" stop-color="#87204A" stop-opacity="1" />
+      <stop offset="0.5" stop-color="#AD2D5D" stop-opacity="1" />
+      <stop offset="1" stop-color="#C84976" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="harmonic" gradientUnits="userSpaceOnUse" x1="3.58" x2="13.64" y1="0" y2="0">
+      <stop offset="0" stop-color="#AD2D5D" stop-opacity="0.31" />
+      <stop offset="0.19" stop-color="#AD2D5D" stop-opacity="0.52" />
+      <stop offset="0.44" stop-color="#AD2D5D" stop-opacity="0.45" />
+      <stop offset="0.73" stop-color="#AD2D5D" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#AD2D5D" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(18 18)">
+    <g transform="translate(2.975 -0.962) scale(0.8)">
+      <path d="M6.25 -5.15C10.2 -9.6 13.5 -8.35 17.7 -12.1C17.05 -9.1 15.45 -7.47 13.04 -6.2L16.16 -7.08C15.12 -4.93 12.15 -2.92 9.35 -2.08Z" fill="url(#quill)" opacity="1" />
+    </g>
+    <g transform="scale(1 -1)">
+      <g transform="translate(2.975 -0.962) scale(0.8)">
+        <path d="M6.25 -5.15C11.4 -9.95 12.56 -7.1 16.85 -11.32Q14.7 -4.57 9.35 -2.08Z" fill="url(#tail)" opacity="1" />
+      </g>
+    </g>
+    <g transform="scale(-1 1)">
+      <g transform="translate(2.975 -0.962) scale(0.8)">
+        <path d="M6.25 -5.15C10.2 -9.6 13.5 -8.35 17.7 -12.1C17.05 -9.1 15.45 -7.47 13.04 -6.2L16.16 -7.08C15.12 -4.93 12.15 -2.92 9.35 -2.08Z" fill="url(#quill)" opacity="1" />
+      </g>
+      <g transform="scale(1 -1)">
+        <g transform="translate(2.975 -0.962) scale(0.8)">
+          <path d="M6.25 -5.15C11.4 -9.95 12.56 -7.1 16.85 -11.32Q14.7 -4.57 9.35 -2.08Z" fill="url(#tail)" opacity="1" />
+        </g>
+      </g>
+    </g>
+    <g transform="scale(1.15)">
+      <g id="filaments">
+        <path d="M-14.3 -.72C-8.42 -1 -5.34 -5.34 0 -5.34S8.42 -1 14.3 -.72C8.53 -.32 4.96 -4.31 0 -4.31S-8.53 -.32 -14.3 -.72Z" fill="url(#lid)" opacity=".91" />
+        <path d="M-10.1 -1.76C-6.95 -4.51 -4.55 -7.06 0 -7.06S6.95 -4.51 10.1 -1.76C6.79 -3.64 4.36 -6.33 0 -6.33S-6.79 -3.64 -10.1 -1.76Z" fill="url(#lid)" opacity=".72" />
+        <g transform="scale(1 -1)">
+          <path d="M-14.3 -.72C-8.42 -1 -5.34 -5.34 0 -5.34S8.42 -1 14.3 -.72C8.53 -.32 4.96 -4.31 0 -4.31S-8.53 -.32 -14.3 -.72Z" fill="url(#lid)" opacity=".91" />
+          <path d="M-10.1 -1.76C-6.95 -4.51 -4.55 -7.06 0 -7.06S6.95 -4.51 10.1 -1.76C6.79 -3.64 4.36 -6.33 0 -6.33S-6.79 -3.64 -10.1 -1.76Z" fill="url(#lid)" opacity=".72" />
+        </g>
+      </g>
+      <g id="wave" fill="none" stroke="url(#harmonic)" stroke-width=".61">
+        <path d="M4.05 -0.67V0.67" />
+        <path d="M5.33 -1.68V1.68" />
+        <path d="M6.61 -0.83V0.83" />
+        <path d="M7.89 -1.07V1.07" />
+        <path d="M9.17 -0.49V0.49" />
+        <path d="M10.45 -0.24V0.24" />
+        <path d="M11.73 -0.06V0.06" />
+        <g transform="scale(-1 1)">
+          <path d="M4.05 -0.67V0.67" />
+          <path d="M5.33 -1.68V1.68" />
+          <path d="M6.61 -0.83V0.83" />
+          <path d="M7.89 -1.07V1.07" />
+          <path d="M9.17 -0.49V0.49" />
+          <path d="M10.45 -0.24V0.24" />
+          <path d="M11.73 -0.06V0.06" />
+        </g>
+      </g>
+      <circle cx="0" cy="0" r="2.96" fill="#721D43" opacity="1" />
+    </g>
+  </g>
+</svg>
