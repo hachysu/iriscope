@@ -12,8 +12,8 @@ set "https_proxy="
 set "all_proxy="
 set "GIT_HTTP_PROXY="
 set "GIT_HTTPS_PROXY="
-git config --global --unset-all http.proxy >nul 2>&1
-git config --global --unset-all https.proxy >nul 2>&1
+git config --global http.proxy "" >nul 2>&1
+git config --global https.proxy "" >nul 2>&1
 
 set "GH=C:\Users\Hachysu\WorkBuddy\2026-12-16-23-26-36\tools\bin\gh.exe"
 set "REPO_DIR=C:\Users\Hachysu\WorkBuddy\2026-12-16-23-26-36\Iriscope-GitHub"
