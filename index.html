@@ -272,15 +272,15 @@ footer a:hover{color:var(--pink-l)}
     <div class="wrap strip">
       <div class="reveal">
         <h3 style="margin-top:14px" data-zh="听见你<b>拿走的声音</b>" data-en="Hear what you <b>take away</b>">听见你<b>拿走的声音</b></h3>
-        <p data-zh="切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。" data-en="FLIP to INVERT and you hear everything except the selection — a subtraction check for your mix. Aim with the field eye, narrow with WIDTH, and shape sound edges in the Exp. panel when needed.">切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。</p>
+        <p data-zh="切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。" data-en="Switch to INVERT and you hear everything except the selection — a subtraction check for your mix. Aim with the field eye, narrow with WIDTH, and shape sound edges in the Exp. panel when needed.">切到 INVERT，你会听到选区以外的一切——对混音做一次减法检查。用声场之眼对准，用 WIDTH 收窄，需要时可进入 Exp. 面板塑造声音边缘。</p>
         <ul>
-          <li data-zh="可拖动的 PAN 与 WIDTH，可视化定位" data-en="Visual PAN and WIDTH you can drag">可拖动的 PAN 与 WIDTH，可视化定位</li>
+          <li data-zh="可拖动的 PAN 与 WIDTH，可视化定位" data-en="Draggable PAN and WIDTH for visual positioning">可拖动的 PAN 与 WIDTH，可视化定位</li>
           <li data-zh="INVERT 反相检查拿走的部分" data-en="INVERT to audit what was removed">INVERT 反相检查拿走的部分</li>
           <li data-zh="Attack / Release / Focus / Blur 精细调节" data-en="Attack / Release / Focus / Blur">Attack / Release / Focus / Blur 精细调节</li>
           <li data-zh="Zero Latency 模式，实时监听" data-en="Zero Latency mode for live monitoring">Zero Latency 模式，实时监听</li>
         </ul>
       </div>
-      <img class="reveal" src="assets/Screenshots/Iriscope-SPACE-Exp.png" alt="SPACE 模式，Exp. 面板展开">
+      <img class="reveal" id="why-img" src="assets/Screenshots/Iriscope-SPACE-Exp.png" alt="SPACE 模式，Exp. 面板展开">
     </div>
   </section>
 
@@ -354,14 +354,16 @@ var metaI18n = {
     desc:'Iriscope 是一款免费的立体声声场隔离探测仪。可视化隔离混音中任意成分、频率或距离的声音——再反相听到除此以外的一切。Windows x64 的 VST3 与 CLAP。',
     ogTitle:'Iriscope — 畅游立体声场',
     ogDesc:'免费的立体声声场隔离探测仪。按成分、频率或距离隔离声音。Windows x64 的 VST3 与 CLAP。',
-    heroAlt:'Iriscope 立体声声场界面，显示默认选区'
+    heroAlt:'Iriscope 立体声声场界面，显示默认选区',
+    whyAlt:'SPACE 模式，Exp. 面板展开'
   },
   en:{
     title:'Iriscope — Navigate the stereo field · Free VST3 / CLAP plugin',
-    desc:'Iriscope is a free stereo-field isolation detector. Visually isolate any element, frequency or depth in your mix — then flip to hear everything except it. VST3 & CLAP for Windows.',
+    desc:'Iriscope is a free stereo-field isolation detector. Visually isolate any element, frequency or depth in your mix — then invert to hear everything except it. VST3 & CLAP for Windows x64.',
     ogTitle:'Iriscope — Navigate the stereo field',
     ogDesc:'A free stereo-field isolation detector. Isolate by element, frequency or depth. VST3 & CLAP for Windows x64.',
-    heroAlt:'Iriscope stereo field interface showing the default selection'
+    heroAlt:'Iriscope stereo field interface showing the default selection',
+    whyAlt:'SPACE mode with the Exp. panel open'
   }
 };
 
@@ -391,6 +393,7 @@ function setLang(lang){
   document.getElementById('og-title').setAttribute('content', m.ogTitle);
   document.getElementById('og-desc').setAttribute('content', m.ogDesc);
   document.getElementById('hero-img').alt = m.heroAlt;
+  document.getElementById('why-img').alt = m.whyAlt;
   renderMode();
 }
 
