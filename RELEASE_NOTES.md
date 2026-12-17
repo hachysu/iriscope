@@ -13,7 +13,7 @@ A free stereo-field probe for Windows x64, available as VST3 and CLAP. Iriscope 
 - **Visual stereo-field map** — a diamond for direction, twin arcs for width and bounds. See where every sound sits.
 - **Three isolation domains** — FREQ (0–24 kHz), SPEC (−78 to 0 dB), SPACE (near 0% → far 100%).
 - **INVERT** — hear what you remove, not just what you keep.
-- **Exp. controls** — Attack, Release, Sharpness and Blur for fine adjustment.
+- **Exp. controls** — Attack, Release, Focus and Blur for fine adjustment.
 - **Zero Latency & ECO** — low-latency monitoring for tracking and live use; reduced UI motion without changing sound.
 - **Free, offline, no account** — no login, no activation, no telemetry, no network calls.
 
@@ -43,8 +43,8 @@ Close your DAW, copy `Iriscope.vst3` or `Iriscope.clap` into your host's plugin 
 
 | File | SHA-256 |
 |---|---|
-| `Iriscope.vst3` | `722b40b726bf79118ff74224a75d8a090abc7ca1578465f8607cc1852e664241` |
-| `Iriscope.clap` | `6208845d8821fa949473679ac567e87370b0be1be98369428bca5c6840da3113` |
+| `Iriscope.vst3` | `eaa5602b97487339d95199f382e4722db3c6215ef583b67087570717a9715439` |
+| `Iriscope.clap` | `de41283739cd118f35c70400660d13a25c4277bdb5b404bd0540fff3c83afd82` |
 
 Verify with `Get-FileHash <file> -Algorithm SHA256` in PowerShell. Both binaries were scanned with no threats detected.
 

@@ -201,9 +201,9 @@
       <thead><tr><th>参数</th><th>默认</th><th>怎么调</th></tr></thead>
       <tbody>
         <tr><td><code>Attack</code></td><td>0 ms</td><td>调高让声音更慢浮现；保留鼓点或字头时从 0 开始</td></tr>
-        <tr><td><code>Release</code></td><td>0 ms</td><td>调高让尾声更连贯；下一句干声也进来就往回调</td></tr>
-        <tr><td><code>Sharpness</code></td><td>50%</td><td>往 Soft 过渡更柔，往 Hard 边缘更利落</td></tr>
-        <tr><td><code>Blur</code></td><td>0%</td><td>细碎颗粒时逐渐调高让声音更连贯；细节变糊就回调</td></tr>
+        <tr><td><code>Release</code></td><td>30 ms</td><td>调高让尾声更连贯；下一句干声也进来就往回调</td></tr>
+        <tr><td><code>Focus</code></td><td>50%</td><td>往 Soft 过渡更柔，往 Tight 边界更分明</td></tr>
+        <tr><td><code>Blur</code></td><td>Off</td><td>细碎颗粒时逐渐调高让声音更连贯；细节变糊就回调</td></tr>
       </tbody>
     </table>
     <div class="note">顶栏三个图标：<code>闪电</code> 开启 Zero Latency（录音/实时演奏用，零延迟）；<code>叶子</code> 开启 ECO（界面更省资源，声音不变）；<code>四角</code> 切换 100% / 150% / 200% 缩放。</div>
@@ -233,17 +233,17 @@
       <div class="case">
         <h3>听清右侧吉他 / 打击乐</h3>
         <div class="mode">mode FREQ · PAN R40 · WIDTH 15%</div>
-        <p>先听 R25 到 R55。目标在边上就移 PAN，别的声音太多就收 WIDTH；再用 FREQ 去掉多余低频或刺耳高频。</p>
+        <p>先听 R25 到 R55。目标在边上就移 PAN，别的声音太多就收 WIDTH；吉他断断续续就把 Release 从 30 ms 调到 100 ms；再用 FREQ 去掉多余低频或刺耳高频。</p>
       </div>
       <div class="case">
         <h3>找远场乐器与混响尾声</h3>
         <div class="mode">mode SPACE · PAN C · WIDTH 100%</div>
-        <p>先听 50% 到 100%，在 Exp. 里把 Release 慢慢提到 350–500 ms。带进近处人声就抬高 LOW 或降低 Release。</p>
+        <p>先听 50% 到 100%，在 Exp. 里把 Release 从 30 ms 逐渐调到 100–250 ms。带进近处人声就抬高 LOW，房间感变弱就把 WIDTH 放宽。</p>
       </div>
       <div class="case">
         <h3>用水滴 / 飞溅做水声纹理</h3>
         <div class="mode">mode SPEC · PAN C · WIDTH 100%</div>
-        <p>先提高 LOW 让水滴突出，Attack 保持 0 ms，Blur 从 0% 慢慢加。颗粒开始连起但仍保留弹性时停在那里。</p>
+        <p>先提高 LOW 让水滴突出，Attack 保持 0 ms，Blur 从 Off 慢慢加。颗粒开始连起但仍保留弹性时停在那里。</p>
       </div>
       <div class="case">
         <h3>用 INVERT 检查拿走了什么</h3>
