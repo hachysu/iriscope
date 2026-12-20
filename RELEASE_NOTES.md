@@ -1,10 +1,27 @@
-# Iriscope 1.0
+# Iriscope 1.1
 
-**Release date: 2026-12-17 · Initial public release**
+**Release date: 2026-12-20 · Stability & visual refresh**
 
-A free stereo-field probe for Windows x64, available as VST3 and CLAP. Iriscope lets you visually isolate any direction, frequency band or depth layer in a mix — and flip to hear everything except the selection.
+A free stereo-field isolation probe for Windows x64, available as VST3 and CLAP. Iriscope lets you visually isolate any direction, frequency band or depth layer in a mix — and flip to hear everything except the selection.
 
-> 中文：Iriscope 1.0 首发。免费的立体声声像探针，Windows x64，提供 VST3 与 CLAP 两个格式。
+> 中文：Iriscope 1.1 更新——稳定性改进与视觉调整。免费的立体声声场隔离探测仪，Windows x64，提供 VST3 与 CLAP 两个格式。
+
+---
+
+## What's new in 1.1
+
+- Improved stability for VST3 loading, project recall, and multi-instance use.
+- Refreshed pupil and iris colors; eye brightness now responds to the music.
+- Version number shown above the credit line; the manufacturer name is unified as **Hachysu** in both formats.
+- Original plugin IDs, parameters, and audio processing are preserved.
+
+> 中文对照：
+> - 改进 VST3 加载、恢复工程及多实例使用时的稳定性。
+> - 更新瞳孔和虹膜配色，眼睛亮度随音乐变化。
+> - 在署名上方显示版本号，两种格式的厂商名统一为 Hachysu。
+> - 保留原有插件 ID、参数和音频处理方式。
+
+Existing projects keep their settings — this is a drop-in update.
 
 ---
 
@@ -32,7 +49,7 @@ A free stereo-field probe for Windows x64, available as VST3 and CLAP. Iriscope 
 
 - [Iriscope.vst3](https://github.com/Hachysu/iriscope/releases/latest/download/Iriscope.vst3)
 - [Iriscope.clap](https://github.com/Hachysu/iriscope/releases/latest/download/Iriscope.clap)
-- [User manual (PDF)](https://github.com/Hachysu/iriscope/releases/download/v1.0/Iriscope-Manual-1.0.pdf)
+- [User manual (PDF, v1.0)](https://github.com/Hachysu/iriscope/releases/download/v1.0/Iriscope-Manual-1.0.pdf)
 - Website & full manual: https://hachysu.github.io/iriscope/
 
 ## Installation
@@ -43,8 +60,8 @@ Close your DAW, copy `Iriscope.vst3` or `Iriscope.clap` into your host's plugin 
 
 | File | SHA-256 |
 |---|---|
-| `Iriscope.vst3` | `eaa5602b97487339d95199f382e4722db3c6215ef583b67087570717a9715439` |
-| `Iriscope.clap` | `de41283739cd118f35c70400660d13a25c4277bdb5b404bd0540fff3c83afd82` |
+| `Iriscope.vst3` | `39d091351f233d4a65c721b4ff6b0c8406b86a5de41b91cf26a79e5fb159edfc` |
+| `Iriscope.clap` | `3bd912d541340b347d3f61ba2d06171f896e3f0511ac6e22fc6ec8f99461f326` |
 
 Verify with `Get-FileHash <file> -Algorithm SHA256` in PowerShell. Both binaries were scanned with no threats detected.
 

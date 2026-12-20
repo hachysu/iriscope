@@ -74,8 +74,8 @@ Each binary is scanned and its SHA-256 published below so you can confirm you re
 
 | File | SHA-256 |
 |---|---|
-| `Iriscope.vst3` | `722b40b726bf79118ff74224a75d8a090abc7ca1578465f8607cc1852e664241` |
-| `Iriscope.clap` | `6208845d8821fa949473679ac567e87370b0be1be98369428bca5c6840da3113` |
+| `Iriscope.vst3` | `39d091351f233d4a65c721b4ff6b0c8406b86a5de41b91cf26a79e5fb159edfc` |
+| `Iriscope.clap` | `3bd912d541340b347d3f61ba2d06171f896e3f0511ac6e22fc6ec8f99461f326` |
 
 Verify on Windows with:
 
@@ -97,4 +97,5 @@ Open an issue: **https://github.com/Hachysu/iriscope/issues**. Please include yo
 
 ## Changelog
 
+- **v1.1** — Stability improvements for VST3 loading, project recall and multi-instance use; refreshed pupil/iris colors with music-reactive eye brightness; version number above the credit line and unified manufacturer name ("Hachysu") in both formats. Plugin IDs, parameters and audio processing unchanged.
 - **v1.0** — Initial public release. VST3 + CLAP for Windows x64.
