@@ -14,7 +14,7 @@ A free stereo-field isolation probe for Windows x64 (VST3 / CLAP). Isolate a sou
 
 ## Features
 
-- **Visual pan positioning** — a diamond sets direction; twin arcs set width and frequency/depth bounds.
+- **Visual pan positioning** — a fan-shaped selection sets direction; twin arcs set width and frequency/depth bounds.
 - **Three isolation modes** — FREQ (frequency), SPEC (signal level), SPACE (perceived distance/depth).
 - **INVERT comparison** — solo the selection, then flip to hear everything except it.
 - **Zero Latency** — for tracking and live monitoring.
@@ -74,14 +74,18 @@ Each binary is scanned and its SHA-256 published below so you can confirm you re
 
 | File | SHA-256 |
 |---|---|
-| `Iriscope.vst3` | `39d091351f233d4a65c721b4ff6b0c8406b86a5de41b91cf26a79e5fb159edfc` |
-| `Iriscope.clap` | `3bd912d541340b347d3f61ba2d06171f896e3f0511ac6e22fc6ec8f99461f326` |
+| `Iriscope.vst3` | `6449778c73e166c3bd4a83d7d9f29b965df563100a6d9b2b8567a054a504f692` |
+| `Iriscope.clap` | `7e85551c556fafee71a2f0f5c4f77ddf0bf2d0b9445420b8d536fb2708b71d8f` |
 
 Verify on Windows with:
 
 ```powershell
 Get-FileHash .\Iriscope.vst3 -Algorithm SHA256
 ```
+
+## Third-party notices
+
+A single [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) covers **both** the VST3 and CLAP builds — it replaces the separate per-format notices files. VST3-specific terms apply to the VST3 build; the CLAP and toolchain terms apply to both. The file is also attached to every release.
 
 ## License
 
@@ -97,5 +101,6 @@ Open an issue: **https://github.com/Hachysu/iriscope/issues**. Please include yo
 
 ## Changelog
 
+- **v1.2** — A single **Mode** automation parameter now controls all three modes (low→high: SPEC, FREQ, SPACE, one third each; exactly 1/3 → FREQ, 2/3 → SPACE). The three mode buttons write 0% / 50% / 100%; defaults to FREQ; LOW and HIGH positions are preserved when switching. Upgrades from 1.0/1.1 read the saved mode, but old Mask Mode and Space automation curves are not merged automatically — redraw on the new Mode lane and review existing automation before saving. A unified `THIRD-PARTY-NOTICES.txt` now covers both formats.
 - **v1.1** — Stability improvements for VST3 loading, project recall and multi-instance use; refreshed pupil/iris colors with music-reactive eye brightness; version number above the credit line and unified manufacturer name ("Hachysu") in both formats. Plugin IDs, parameters and audio processing unchanged.
 - **v1.0** — Initial public release. VST3 + CLAP for Windows x64.
