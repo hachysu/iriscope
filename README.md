@@ -40,7 +40,7 @@ Grab the latest release, or pick a specific version from [Releases](https://gith
 |---|---|---|
 | `Iriscope.vst3` | VST3 (Windows x64) | [Download](https://github.com/Hachysu/iriscope/releases/latest/download/Iriscope.vst3) |
 | `Iriscope.clap` | CLAP (Windows x64) | [Download](https://github.com/Hachysu/iriscope/releases/latest/download/Iriscope.clap) |
-| User manual (PDF) | 中文 | [Download](https://github.com/Hachysu/iriscope/releases/download/v1.0/Iriscope-Manual-1.0.pdf) |
+| User manual (PDF) | 中文 | [Download](https://github.com/Hachysu/iriscope/releases/latest/download/Iriscope-Manual-1.0.pdf) |
 
 Both files have identical functionality — install whichever your DAW supports. Installing both is fine.
 
